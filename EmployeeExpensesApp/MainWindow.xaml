@@ -1,0 +1,183 @@
+﻿<Window x:Class="EmployeeExpensesApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Окошко со вводом данных" Height="700" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="AudiowideText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Audiowide"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="AudiowideTextBox" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Audiowide"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="White"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="FontSize" Value="18"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <RadialGradientBrush Center="0.366,0.1238" RadiusX="0.6461" RadiusY="0.6084">
+                <GradientStop Color="#FA3F4045" Offset="0"/>
+                <GradientStop Color="#FF1E1F24" Offset="1"/>
+            </RadialGradientBrush>
+        </Grid.Background>
+
+        <Canvas Width="800" Height="700">
+
+
+
+            <TextBlock Canvas.Left="250" Canvas.Top="20"
+                       Text="Ввод данных командировки"
+                       FontSize="28"
+                       Style="{StaticResource AudiowideText}"/>
+
+
+
+            <TextBlock Canvas.Left="50" Canvas.Top="80"
+                       Text="Количество дней:"
+                       FontSize="20"
+                       Style="{StaticResource AudiowideText}"/>
+            <TextBox x:Name="txtDays" 
+                     Canvas.Left="300" Canvas.Top="75"
+                     Width="150" Height="30"
+                     Style="{StaticResource AudiowideTextBox}"/>
+
+
+
+            <TextBlock Canvas.Left="50" Canvas.Top="130"
+                       Text="Суточные (руб/день):"
+                       FontSize="20"
+                       Style="{StaticResource AudiowideText}"/>
+            <TextBox x:Name="txtDaily" 
+                     Canvas.Left="300" Canvas.Top="125"
+                     Width="150" Height="30"
+                     Style="{StaticResource AudiowideTextBox}"/>
+
+
+
+            <TextBlock Canvas.Left="50" Canvas.Top="180"
+                       Text="Проезд туда (руб):"
+                       FontSize="20"
+                       Style="{StaticResource AudiowideText}"/>
+            <TextBox x:Name="txtThere" 
+                     Canvas.Left="300" Canvas.Top="175"
+                     Width="150" Height="30"
+                     Style="{StaticResource AudiowideTextBox}"/>
+
+
+
+            <TextBlock Canvas.Left="50" Canvas.Top="230"
+                       Text="Проезд обратно (руб):"
+                       FontSize="20"
+                       Style="{StaticResource AudiowideText}"/>
+            <TextBox x:Name="txtBack" 
+                     Canvas.Left="300" Canvas.Top="225"
+                     Width="150" Height="30"
+                     Style="{StaticResource AudiowideTextBox}"/>
+
+
+
+            <TextBlock Canvas.Left="50" Canvas.Top="280"
+                       Text="Доп. расходы (руб):"
+                       FontSize="20"
+                       Style="{StaticResource AudiowideText}"/>
+            <TextBox x:Name="txtExtra" 
+                     Canvas.Left="300" Canvas.Top="275"
+                     Width="150" Height="30"
+                     Style="{StaticResource AudiowideTextBox}"/>
+
+
+
+            <TextBlock Canvas.Left="50" Canvas.Top="330"
+                       Text="Проживание за день:"
+                       FontSize="20"
+                       Style="{StaticResource AudiowideText}"/>
+
+            <ListBox x:Name="listLive" 
+                     Canvas.Left="300" Canvas.Top="320"
+                     Width="200" Height="120"
+                     Background="Transparent"
+                     BorderBrush="White"
+                     Foreground="White"
+                     FontSize="14"/>
+
+
+
+            <TextBox x:Name="txtLive" 
+                     Canvas.Left="300" Canvas.Top="460"
+                     Width="120" Height="30"
+                     Style="{StaticResource AudiowideTextBox}"/>
+            <Button Canvas.Left="430" Canvas.Top="460"
+                    Width="80" Height="30"
+                    Background="Transparent"
+                    BorderBrush="White"
+                    BorderThickness="2"
+                    Click="AddLive_Click">
+                <TextBlock Text="Добавить"
+                           Foreground="White"
+                           FontSize="14"
+                           FontFamily="Audiowide"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Button>
+
+
+
+            <Button Canvas.Left="520" Canvas.Top="460"
+                    Width="80" Height="30"
+                    Background="Transparent"
+                    BorderBrush="White"
+                    BorderThickness="2"
+                    Click="RemoveLive_Click">
+                <TextBlock Text="Удалить"
+                           Foreground="White"
+                           FontSize="14"
+                           FontFamily="Audiowide"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Button>
+
+
+
+            <TextBlock Canvas.Left="50" Canvas.Top="510"
+                       Text="(проживание свыше 2500 руб/день не компенсируется)"
+                       FontSize="12"
+                       Foreground="#FFCCCC"
+                       FontFamily="Audiowide"/>
+
+
+
+            <Button Canvas.Left="250" Canvas.Top="560"
+                    Width="200" Height="50"
+                    Background="Transparent"
+                    BorderBrush="White"
+                    BorderThickness="3"
+                    Click="Calculate_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="13">
+                            <TextBlock Text="Рассчитать"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontSize="24"
+                                       Foreground="White"
+                                       FontFamily="Audiowide"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+
+        </Canvas>
+    </Grid>
+</Window>
